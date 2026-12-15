@@ -1,0 +1,92 @@
+---
+// Barra di navigazione: brand, contatori rapidi, pill utente, pulsante aggiungi, menu a tendina. Tutta la logica (apertura modali, sync, export...) resta in app.js, richiamata via onclick.
+---
+
+  <header>
+    <div class="nav-container">
+      <div class="brand" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <svg class="ps-logo-svg" viewBox="0 0 48 40" width="38" height="32" fill="#fff"><path d="M18 2v32l7 2.4V9.6c0-1.5.7-2.5 1.8-2.1 1.5.4 1.8 1.8 1.8 3.3v13.4c5.2 2.5 9.3 0 9.3-6.7 0-6.9-2.4-10-9.4-12.3C23.6 3.600 20.500 2.600 18 2zM3 30.500c-2.900 1-3.400 2.800-1 3.700 2.500.9 6.700 1.100 10 .3V31.600c-1.800.5-3.600.7-5.300.4-.9-.2-.9-.6.100-.9l5.200-1.800v-3.200L3 30.500zM30.500 29.300v3.200l11-3.900c2.800-1 3.300-2.800 1-3.700-2.500-.9-6.200-1.200-9.300-.4v3.200c1.500-.3 3 0 3.500.3.500.4-.2.700-1.700 1.200l-4.500 1.100z"/></svg>
+        <span class="brand-ps5">PS5</span>
+        <span class="brand-sep"></span>
+        <span class="brand-vault">BUDDY</span>
+      </div>
+
+      <div class="header-stats" title="Riepilogo libreria">
+        <span class="hs-item"><span class="hs-ico"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4M16 11h.01M18 13h.01"/></svg></span><b id="hdrGames">0</b></span>
+        <span class="hs-item"><span class="hs-ico"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M9 20h6"/></svg></span><b id="sysPlatCount">0</b></span>
+        <span class="hs-item"><span class="hs-ico" style="color:#38bdf8"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><b id="hdrDone">0</b></span>
+        <span class="hs-item"><span class="hs-ico"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b id="hdrHours">0h</b></span>
+      </div>
+
+      <div class="header-actions">
+        <div class="user-pill" id="userPillBtn" onclick="openAuthModal()" title="Profilo Utente & Accesso">
+          <div class="user-avatar-dot" id="userAvatarDot">👤</div>
+          <span id="userPillLabel">Accedi</span>
+          <span class="pill-caret">⌄</span>
+        </div>
+
+        <button class="btn btn-primary btn-add" onclick="openAddGameModal()" title="Aggiungi un nuovo gioco alla libreria">
+          <span class="plus">+</span><span class="add-label">Aggiungi gioco</span>
+        </button>
+
+        <div class="menu-dropdown-wrap">
+          <button class="btn-menu-trigger" id="menuTriggerBtn" onclick="toggleMenuDropdown(event)" title="Menu Opzioni & Strumenti">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+
+          <div class="menu-dropdown-panel" id="menuDropdownPanel" onclick="event.stopPropagation()">
+            <div class="mi-status">
+              <span class="mi-status-label">Database</span>
+              <span id="cloudStatusBadge" class="mi-badge">
+                <span style="width:7px; height:7px; border-radius:50%; background:#10b981; box-shadow:0 0 6px #10b981;"></span>
+                Supabase
+              </span>
+            </div>
+
+            <button type="button" class="menu-item-btn mi-profile" onclick="closeMenuDropdown(); openAuthModal();">
+              <span class="mi-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+              <span class="mi-text"><span id="menuUserLabel">Profilo / Accedi</span><small>Account e sicurezza</small></span>
+              <svg class="mi-chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+
+            <div class="mi-group-label">Azioni</div>
+            <button type="button" class="menu-item-btn astro-pick-item" onclick="closeMenuDropdown(); pickRandomBacklog();">
+              <span class="mi-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/></svg></span>
+              <span class="mi-text"><span>Cosa gioco?</span><small>Astro sceglie dal backlog</small></span>
+            </button>
+            <button type="button" class="menu-item-btn" onclick="closeMenuDropdown(); loadFromSupabase(true);">
+              <span class="mi-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></svg></span>
+              <span class="mi-text"><span>Sincronizza cloud</span><small>Aggiorna la libreria</small></span>
+            </button>
+
+            <button type="button" class="menu-item-btn" onclick="closeMenuDropdown(); openStatsModal();">
+              <span class="mi-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+              <span class="mi-text"><span>Statistiche di gioco</span><small>Ore per giorno, settimana, mese, anno</small></span>
+            </button>
+
+            <button type="button" class="menu-item-btn" onclick="toggleStallReminders();">
+              <span class="mi-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></span>
+              <span class="mi-text"><span>Promemoria giochi fermi</span><small id="stallMenuSub">Notifica se un gioco resta fermo</small></span>
+            </button>
+
+            <div class="mi-group-label">Dati e app</div>
+            <button type="button" class="menu-item-btn mi-install" id="installPwaBtn" onclick="installPwaApp();" style="display:none;">
+              <span class="mi-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M12 8v6M9.5 12l2.5 2.5 2.5-2.5"/></svg></span>
+              <span class="mi-text"><span>Installa app</span><small>Aggiungi alla schermata home</small></span>
+            </button>
+            <button type="button" class="menu-item-btn" onclick="closeMenuDropdown(); exportData();">
+              <span class="mi-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg></span>
+              <span class="mi-text"><span>Backup JSON</span><small>Scarica la libreria</small></span>
+            </button>
+            <button type="button" class="menu-item-btn" onclick="closeMenuDropdown(); importDataTrigger();">
+              <span class="mi-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 19h14"/></svg></span>
+              <span class="mi-text"><span>Ripristina backup</span><small>Importa da file JSON</small></span>
+            </button>
+          </div>
+        </div>
+        <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importData(event)">
+      </div>
+    </div>
+  </header>

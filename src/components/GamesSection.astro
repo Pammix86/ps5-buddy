@@ -1,0 +1,43 @@
+---
+// Barra ricerca/filtri/ordinamento + contenitore della griglia giochi. #gamesContainer è vuoto qui: app.js lo riempie a runtime leggendo da Supabase, quindi NON esiste un GameCard.astro (il markup delle card non è generato da Astro).
+---
+
+    <section class="controls-panel">
+      <div class="controls-row-top">
+        <div class="search-box">
+          <svg class="search-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.500" y1="16.500" x2="21" y2="21"/></svg>
+          <input type="text" id="searchInput" placeholder="Cerca nella tua libreria..." autocomplete="off" autocapitalize="off" spellcheck="false" oninput="onSearchInput()">
+          <button type="button" class="search-clear" id="searchClear" aria-label="Cancella ricerca" onclick="clearSearch()">&times;</button>
+        </div>
+        <div class="status-pills" id="statusFilterTabs">
+          <button type="button" class="filter-tab status-pill active" data-status="all" onclick="setStatusFilter('all')"><span class="pi">▦</span> Tutti</button>
+          <button type="button" class="filter-tab status-pill" data-status="in_corso" onclick="setStatusFilter('in_corso')"><span class="pi">▶</span> In corso</button>
+          <button type="button" class="filter-tab status-pill" data-status="wishlist" onclick="setStatusFilter('wishlist')"><span class="pi">♥</span> Wishlist</button>
+          <button type="button" class="filter-tab status-pill" data-status="da_iniziare" onclick="setStatusFilter('da_iniziare')"><span class="pi"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" style="vertical-align:-0.12em"><path d="M4 5h16v3H4zM4 10.5h16v3H4zM4 16h16v3H4z"/></svg></span> Backlog</button>
+          <button type="button" class="filter-tab status-pill" data-status="completati_combo" onclick="setStatusFilter('completati_combo')"><span class="pi">✔</span> Completati</button>
+        </div>
+      </div>
+
+      <div class="results-count" id="resultsCount">Visualizzazione 0 giochi</div>
+
+      <div class="sort-genre-bar">
+        <span class="chip-lbl">Ordina</span>
+        <button type="button" class="filter-chip active" id="sortChip_recent" onclick="setSortFilter('recent')"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.14em"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Più Recenti</button>
+        <button type="button" class="filter-chip" id="sortChip_rating" onclick="setSortFilter('rating_desc')"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.14em"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg> Più Votati</button>
+        <button type="button" class="filter-chip" id="sortChip_hours" onclick="setSortFilter('hours_desc')"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.14em"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg> Più Giocati</button>
+        <button type="button" class="filter-chip" id="sortChip_title" onclick="setSortFilter('title_asc')"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.14em"><path d="M3 18l4-12 4 12M4.5 14h5M14 6h6l-6 12h6"/></svg> A - Z</button>
+        <button type="button" class="filter-chip" id="sortChip_remaining" onclick="setSortFilter('remaining_asc')" title="Giochi in corso, dal più vicino alla fine in base alle ore stimate da RAWG"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.14em"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg> Da finire</button>
+        <div class="filter-chip-divider"></div>
+        <span class="chip-lbl">Genere</span>
+        <button type="button" class="filter-chip active" id="genreChip_all" onclick="setGenreFilter('all')">Tutti</button>
+        <button type="button" class="filter-chip" id="genreChip_azione" onclick="setGenreFilter('Azione')">Azione</button>
+        <button type="button" class="filter-chip" id="genreChip_avventura" onclick="setGenreFilter('Avventura')">Avventura</button>
+        <button type="button" class="filter-chip" id="genreChip_gdr" onclick="setGenreFilter('GDR')">GDR / Soulslike</button>
+        <button type="button" class="filter-chip" id="genreChip_horror" onclick="setGenreFilter('Horror')">Horror</button>
+        <button type="button" class="filter-chip" id="genreChip_platform" onclick="setGenreFilter('Platform')">Platform</button>
+        <button type="button" class="filter-chip" id="genreChip_corse" onclick="setGenreFilter('Corse')">Corse</button>
+      </div>
+    </section>
+
+  <!-- Games Grid -->
+    <section class="games-grid" id="gamesContainer"></section>

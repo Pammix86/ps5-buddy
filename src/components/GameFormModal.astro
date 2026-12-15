@@ -1,0 +1,148 @@
+---
+// Modale di aggiunta/modifica gioco: scansione copertina, form dettagli, selezione stato/formato/genere.
+---
+
+  <div class="modal-backdrop" id="gameModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-window gm-window">
+      <div class="gm-header">
+        <div>
+          <div class="gm-eyebrow">PS5 BUDDY</div>
+          <h3 class="gm-title" id="modalTitle">Nuovo gioco</h3>
+        </div>
+        <button type="button" class="gm-close" onclick="closeModal()" aria-label="Chiudi">&times;</button>
+      </div>
+
+      <div class="gm-body">
+        <input type="hidden" id="editGameId">
+
+        <div class="gm-scan">
+          <div class="gm-scan-ico"><svg viewBox="0 0 24 24" width="1.3em" height="1.3em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+          <div class="gm-scan-txt">
+            <b>Scansiona copertina o disco</b>
+            <span>Scatta una foto per riconoscere il titolo</span>
+          </div>
+          <input type="file" id="coverCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleCoverPhotoUpload(event)">
+          <div class="gm-scan-btns">
+            <button type="button" class="gm-scan-btn" onclick="openBarcodeScanner()">▮▯▮ Codice a barre</button>
+            <button type="button" class="gm-scan-btn" onclick="document.getElementById('coverCameraInput').click()">Scatta foto</button>
+          </div>
+        </div>
+
+        <div id="scanStatusIndicator" class="scan-status-loading">
+          <span class="spinner-disc"></span>
+          <span id="scanStatusMsg">Analisi della copertina in corso...</span>
+        </div>
+
+        <div id="scanCandidatesBox" class="gm-candidates" style="display:none;">
+          <div class="gm-cand-label">Titoli rilevati, tocca per scegliere</div>
+          <div id="scanCandidatesList" class="gm-cand-list"></div>
+        </div>
+
+        <section class="gm-section">
+          <h4 class="gm-sec-title"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h8"/></svg> Dettagli</h4>
+          <div class="form-group">
+            <label class="form-label" for="gameTitle">Titolo *</label>
+            <div style="position:relative;">
+              <input type="text" id="gameTitle" class="form-input" placeholder="es. Spider-Man 2, Astro Bot" required autocomplete="off" oninput="onTitleTyping(this.value)" onkeydown="titleSuggestKey(event)" onblur="setTimeout(hideTitleSuggest,180)">
+              <div id="coverSearchIndicator" style="display:none; position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:0.75rem; color:#00c8ff; align-items:center; gap:6px;">
+                <span class="spinner-disc"></span> <span>Ricerca cover...</span>
+              </div>
+              <div id="titleSuggest" class="title-suggest" role="listbox"></div>
+            </div>
+          </div>
+
+          <div id="detectedCoverPreviewBox" class="cover-preview-card" style="display:none;cursor:pointer;" onclick="useDetectedTitle()" title="Tocca per usare questo titolo">
+            <img id="detectedCoverImg" src="" alt="Copertina online">
+            <div style="flex:1;">
+              <div class="gm-found">Copertina trovata</div>
+              <div id="detectedCoverTitle" style="font-size:0.9rem; font-weight:700; color:#fff;"></div>
+              <div id="detectedCoverMeta" class="gm-found" style="color:#8ea3c2;"></div>
+              <div style="font-size:0.7rem; color:var(--ps-text-muted);">Tocca per usare questo titolo completo</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="gameStatus">Stato</label>
+              <select id="gameStatus" class="form-select">
+                <option value="in_corso">In corso</option>
+                <option value="da_iniziare">Backlog</option>
+                <option value="completato">Completato</option>
+                <option value="platinato">Platinato (100%)</option>
+                <option value="wishlist">Wishlist</option>
+                <option value="abbandonato">Abbandonato</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gameFormat">Formato</label>
+              <select id="gameFormat" class="form-select">
+                <option value="Digitale">Digitale (PS Store)</option>
+                <option value="Disco">Disco fisico</option>
+                <option value="PS Plus Extra/Deluxe">PS Plus Extra/Deluxe</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="gameGenre">Genere</label>
+              <input type="text" id="gameGenre" class="form-input" placeholder="es. Azione, Platform">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gameDeveloper">Sviluppatore</label>
+              <input type="text" id="gameDeveloper" class="form-input" placeholder="es. Team ASOBI">
+            </div>
+          </div>
+        </section>
+
+        <section class="gm-section">
+          <h4 class="gm-sec-title"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg> Progressi</h4>
+          <div class="form-row gm-row3">
+            <div class="form-group">
+              <label class="form-label" for="gameHours">Ore</label>
+              <input type="number" id="gameHours" class="form-input" min="0" step="0.5" placeholder="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gameRating">Voto (1-10)</label>
+              <input type="number" id="gameRating" class="form-input" min="1" max="10" step="0.5" placeholder="9.5">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="gameTrophies">Trofei %</label>
+              <input type="number" id="gameTrophies" class="form-input" min="0" max="100" placeholder="85">
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:.6rem">
+            <label class="form-label" for="gameEstHours">Ore stimate per finirlo <small style="opacity:.7;font-weight:600">(facoltativo, vale più di IGDB/RAWG)</small></label>
+            <input type="number" id="gameEstHours" class="form-input" min="0" max="2000" step="0.5" placeholder="automatico">
+          </div>
+          <label class="gm-check">
+            <input type="checkbox" id="gamePlatCheckbox">
+            <span class="gm-check-box"></span>
+            <span>Trofeo Platino ottenuto</span>
+          </label>
+        </section>
+
+        <section class="gm-section">
+          <h4 class="gm-sec-title"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg> Copertina</h4>
+          <div class="form-group">
+            <label class="form-label" for="gameCoverUrl">URL copertina</label>
+            <input type="url" id="gameCoverUrl" class="form-input" placeholder="Lascia vuoto per il rilevamento automatico">
+            <span class="gm-hint">Oppure scegli una copertina rapida</span>
+            <div class="preset-covers" id="presetCoversList"></div>
+          </div>
+        </section>
+
+        <section class="gm-section">
+          <h4 class="gm-sec-title"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg> Note</h4>
+          <textarea id="gameNotes" class="form-textarea" rows="3" placeholder="Pensieri sul gameplay, grafica, DualSense..."></textarea>
+        </section>
+      </div>
+
+      <div class="gm-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal()">Annulla</button>
+        <button type="button" class="btn btn-primary" onclick="saveGame()">Salva gioco</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Duplicate game warning -->

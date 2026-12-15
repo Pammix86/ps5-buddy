@@ -1,0 +1,35 @@
+---
+// Modale statistiche di gioco: grafico ore per periodo (giorno/settimana/mese/anno) e top giochi.
+---
+
+  <div class="modal-backdrop" id="statsModal" onclick="if(event.target.id==='statsModal')closeStatsModal()">
+    <div class="st-card">
+      <button type="button" class="dt-close" onclick="closeStatsModal()" aria-label="Chiudi">&times;</button>
+      <div class="st-head">
+        <div class="gm-eyebrow">PS5 BUDDY</div>
+        <h3 class="st-title">Statistiche di gioco</h3>
+        <button type="button" class="st-manage" onclick="openSessionsModal()">✎ Gestisci sessioni</button>
+      </div>
+      <div class="st-tabs" role="tablist">
+        <button type="button" class="st-tab active" data-p="day" onclick="setStatsPeriod('day')">Giorno</button>
+        <button type="button" class="st-tab" data-p="week" onclick="setStatsPeriod('week')">Settimana</button>
+        <button type="button" class="st-tab" data-p="month" onclick="setStatsPeriod('month')">Mese</button>
+        <button type="button" class="st-tab" data-p="year" onclick="setStatsPeriod('year')">Anno</button>
+      </div>
+      <div class="st-nav">
+        <button type="button" class="st-arrow" onclick="shiftStats(-1)" aria-label="Precedente">&#8249;</button>
+        <div class="st-range" id="stRange"></div>
+        <button type="button" class="st-arrow" id="stNext" onclick="shiftStats(1)" aria-label="Successivo">&#8250;</button>
+      </div>
+      <div class="st-kpis">
+        <div class="st-kpi"><span class="st-kv" id="stTotal">0h</span><span class="st-kl">Ore giocate</span></div>
+        <div class="st-kpi"><span class="st-kv" id="stAvg">0h</span><span class="st-kl" id="stAvgLbl">Media</span></div>
+        <div class="st-kpi"><span class="st-kv" id="stSessions">0</span><span class="st-kl">Sessioni</span></div>
+      </div>
+      <div class="st-chart" id="stChart"></div>
+      <div class="st-sub">Giochi più giocati nel periodo</div>
+      <div class="st-top" id="stTop"></div>
+      <div class="st-note" id="stNote"></div>
+    </div>
+  </div>
+

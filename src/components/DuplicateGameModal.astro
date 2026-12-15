@@ -1,0 +1,18 @@
+---
+// Popup di avviso quando si prova ad aggiungere un gioco già presente in libreria.
+---
+
+  <div class="modal-backdrop dup-backdrop" id="dupModal" onclick="if(event.target===this)closeDupModal()">
+    <div class="dup-card" role="alertdialog" aria-labelledby="dupTitle">
+      <div class="dup-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></div>
+      <h3 class="dup-title" id="dupTitle">Gioco già presente</h3>
+      <p class="dup-text">Hai già <b id="dupGameName"></b> nella tua libreria<span id="dupGameStatus"></span>. Non l'ho aggiunto di nuovo.</p>
+      <div class="dup-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeDupModal()">Chiudi</button>
+        <button type="button" class="btn btn-primary" id="dupOpenBtn" onclick="openExistingFromDup()">Apri scheda</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Details Popup Modal -->
+  <!-- Play statistics modal -->

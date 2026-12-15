@@ -1,0 +1,20 @@
+{
+  "name": "ps5-buddy-astro",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "astro": "^7.5.1",
+    "canvas-confetti": "^1.9.4",
+    "tesseract.js": "^7.0.0"
+  }
+}

@@ -1,0 +1,53 @@
+---
+// Scheda di dettaglio di un gioco: hero art, metriche, trama/recensione, azioni rapide.
+---
+
+  <div class="modal-backdrop" id="gameDetailModal" onclick="closeDetailModalOnBackdrop(event)">
+    <div class="dt-card">
+      <button type="button" class="dt-close" onclick="closeDetailModal()" aria-label="Chiudi">&times;</button>
+      <div class="dt-body">
+        <div class="dt-cover-col">
+          <div class="dt-cover-wrap">
+            <img id="detailCoverImg" class="dt-cover" src="" alt="Copertina">
+            <span class="dt-cover-badge" id="detailCoverBadge"></span>
+          </div>
+        </div>
+        <div class="dt-info-col">
+          <div id="detailCaseFormat" class="dt-platform">PS5</div>
+          <h2 id="detailTitle" class="dt-title">Titolo Gioco</h2>
+          <div id="detailDeveloper" class="dt-dev">Studio Sviluppatore</div>
+          <div id="detailTagsWrap" class="dt-tags"></div>
+          <div class="dt-metrics">
+            <div class="dt-metric"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b id="detailHours">0h</b><small>Ore giocate</small></div></div>
+            <div class="dt-metric"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><div><b id="detailRating">-</b><small>Voto personale</small></div></div>
+            <div class="dt-metric"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M9 20h6"/></svg><div><b id="detailTrophies">0%</b><small>Trofei</small></div></div>
+            <div class="dt-metric"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="9" rx="4"/><path d="M8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01"/></svg><div><b id="detailStatusPill">-</b><small>Stato</small></div></div>
+          </div>
+          <div id="detailEst"></div>
+          <div class="dt-section-title"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7a3 3 0 013 3v11a2 2 0 00-2-2H4zM20 5h-6"/></svg> Trama &amp; Recensione</div>
+          <div id="detailSynopsis" class="dt-synopsis">Nessuna recensione disponibile per questo gioco.</div>
+        </div>
+      </div>
+      <div class="dt-footer">
+        <button type="button" class="dt-btn dt-btn-ghost" id="detailEditBtn" onclick=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg> Modifica Scheda</button>
+        <div class="dt-footer-right">
+          <button type="button" class="dt-btn dt-btn-primary" id="detailPlayBtn" onclick="">Gioca Ora</button>
+          <div class="dt-menu-wrap">
+            <button type="button" class="dt-more" id="detailMoreBtn" onclick="toggleDetailMenu(event)" aria-label="Altro">&#8942;</button>
+            <div class="dt-menu" id="detailMenu">
+              <button type="button" onclick="detailSetStatusPrompt()">&#128260; Cambia stato</button>
+              <div class="dt-submenu" id="detailStatusList">
+                <button type="button" onclick="detailChangeStatus('in_corso')">&#9654; In Corso</button>
+                <button type="button" onclick="detailChangeStatus('da_iniziare')">&#9776; Backlog</button>
+                <button type="button" onclick="detailChangeStatus('wishlist')">&#9829; Wishlist</button>
+                <button type="button" onclick="detailChangeStatus('completato')">&#10004; Completato</button>
+                <button type="button" onclick="detailChangeStatus('abbandonato')">&#9632; Abbandonato</button>
+              </div>
+              <button type="button" onclick="detailMarkPlatinum()">&#128142; Segna come platinato</button>
+              <button type="button" class="danger" onclick="detailDelete()">&#128465; Elimina</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

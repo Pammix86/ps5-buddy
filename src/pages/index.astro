@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import AmbientFx from "../components/AmbientFx.astro";
+import LegacyHidden from "../components/LegacyHidden.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import GamesSection from "../components/GamesSection.astro";
+import AstroCompanion from "../components/AstroCompanion.astro";
+import BarcodeScanner from "../components/BarcodeScanner.astro";
+import GameFormModal from "../components/GameFormModal.astro";
+import DuplicateGameModal from "../components/DuplicateGameModal.astro";
+import StatsModal from "../components/StatsModal.astro";
+import SessionsModal from "../components/SessionsModal.astro";
+import GameDetailModal from "../components/GameDetailModal.astro";
+import AuthModal from "../components/AuthModal.astro";
+import Toast from "../components/Toast.astro";
+---
+
+<BaseLayout>
+  <AmbientFx />
+  <LegacyHidden />
+  <SiteHeader />
+
+  <main>
+    <GamesSection />
+  </main>
+
+  <footer class="rawg-credit">Dati dei giochi forniti da <a href="https://rawg.io" target="_blank" rel="noopener">RAWG</a> · tempi di gioco anche da <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB</a> · descrizioni da Wikipedia</footer>
+
+  <AstroCompanion />
+  <BarcodeScanner />
+  <GameFormModal />
+  <DuplicateGameModal />
+  <StatsModal />
+  <SessionsModal />
+  <GameDetailModal />
+  <AuthModal />
+  <Toast />
+
+  <!--
+    Script dell'app: vero modulo ES (import "@supabase/supabase-js" ecc. da npm,
+    bundle/HMR via Vite). Il markup nei componenti sopra usa ancora handler
+    onclick="funzione()": app.js riattacca quelle funzioni a window in fondo
+    al file (vedi commento lì). Prossimo passo: convertirli ad
+    addEventListener e togliere quel ponte.
+  -->
+  <script src="../scripts/app.js"></script>
+</BaseLayout>

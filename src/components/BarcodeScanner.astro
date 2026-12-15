@@ -1,0 +1,10 @@
+---
+// Overlay fullscreen per la scansione del codice a barre da fotocamera.
+---
+
+  <div class="bc-live" id="bcLive" role="dialog" aria-label="Scanner codice a barre">
+    <video id="bcVideo" playsinline muted></video>
+    <div class="bc-top"><span>Inquadra il codice a barre</span><button type="button" onclick="closeBarcodeScanner()">Chiudi</button></div>
+    <div class="bc-frame"></div>
+    <div class="bc-bot"><span id="bcMsg">Avvio fotocamera...</span><button type="button" id="bcTorch" style="display:none" onclick="toggleBarcodeTorch()">🔦 Luce</button></div>
+  </div>
