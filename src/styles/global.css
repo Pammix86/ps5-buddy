@@ -1302,55 +1302,7 @@
       opacity: 0;
     }
 
-    /* ===== Piedistallo olografico ===== */
-    .astro-holo-pad {
-      width: 64px;
-      height: 64px;
-      margin-top: -34px;
-      border-radius: 50%;
-      background:
-        radial-gradient(ellipse at center, rgba(0, 240, 255, 0.35) 0%, rgba(139, 92, 246, 0.18) 45%, transparent 72%);
-      filter: blur(2px);
-      animation: astroHoloSpin 6s linear infinite, astroHoloPulse 3.2s ease-in-out infinite;
-      pointer-events: none;
-      position: relative;
-      z-index: 0;
-    }
-
-    .astro-holo-pad::before,
-    .astro-holo-pad::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 1.5px solid rgba(0, 240, 255, 0.5);
-    }
-
-    .astro-holo-pad::after {
-      inset: 10px;
-      border-color: rgba(139, 92, 246, 0.45);
-      animation: astroHoloSpin 4.5s linear infinite reverse;
-    }
-
-    @keyframes astroHoloSpin {
-      from { transform: rotate(0deg) scaleX(1); }
-      to { transform: rotate(360deg) scaleX(1); }
-    }
-
-    @keyframes astroHoloPulse {
-      0%, 100% { opacity: 0.8; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.08); }
-    }
-
-    .astro-floating-companion.dragging .astro-holo-pad {
-      opacity: 0.3;
-      animation-play-state: paused;
-    }
-
-    .astro-floating-companion.asleep .astro-holo-pad {
-      filter: blur(2px) saturate(0.6) brightness(0.7);
-      animation-duration: 10s, 5s;
-    }
+    /* ===== Piedistallo olografico: rimosso su richiesta (l'alone non convinceva) ===== */
 
 
     /* ===== Astro Bot widget animations ===== */
